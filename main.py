@@ -160,7 +160,9 @@ def main():
             send_notification(" | ".join(notes))
     except Exception as e:
         print(f"Hata: {e}")
-        send_notification(f"⚠️ Hata: {e}")
+        # YASB'nin arka plan durum sorgusu bildirim üretmesin, widget "No answer" gösteriyor
+        if actions != ['status']:
+            send_notification(f"⚠️ Hata: {e}")
 
 
 if __name__ == '__main__':
